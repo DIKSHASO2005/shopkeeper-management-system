@@ -1,0 +1,6 @@
+{
+  "name": "Shopkeeper Management System",
+  "description": "Subscription-based multi-tenant POS billing, GST invoice, inventory, and customer udhaar management system for city grocery retailers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
