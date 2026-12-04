@@ -40,6 +40,9 @@ export function getEnv(): AppEnv {
     ) {
       throw new Error('JWT_ACCESS_SECRET must be explicitly set in production');
     }
+    if (parsed.data.NODE_ENV === 'production' && !process.env.MONGODB_URI) {
+      throw new Error('MONGODB_URI must be explicitly set in production');
+    }
     cachedEnv = parsed.data;
   }
   return cachedEnv;

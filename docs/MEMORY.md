@@ -21,6 +21,7 @@
 - `DEC-002`: MongoDB Replica Set (`rs0`) required for multi-document ACID transactions (`commitBill`, `voidInvoice`, `recordRepayment`, `adjustStock`, `receivePurchase`, `createProduct`).
 - `DEC-003`: Hybrid JWT access token + MongoDB `sessions` collection for instant revocation on logout, counter lock, role change, or staff deactivation.
 - `DEC-006`: `POST /api/v1/auth/demo-login` is gated by `ENABLE_DEMO_AUTH=true` (disabled in production).
+- `DEC-007`: HTTP server binds `0.0.0.0:PORT` immediately after env validation (`JWT_ACCESS_SECRET` and `MONGODB_URI` required in `production`) and connects/retries MongoDB asynchronously so PaaS port scans and `/healthz` succeed even while DB warms up (`/readyz` returns `503` until connected).
 
 ## Important Constraints
 - Never trust client-supplied `shopId`, `userId`, `role`, totals, tax amounts, or invoice numbers.
