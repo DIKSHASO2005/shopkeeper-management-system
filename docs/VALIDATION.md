@@ -1,0 +1,44 @@
+# Input Validation Rules
+
+All untrusted inputs (`body`, `params`, `query`) are validated with Zod before reaching controllers.
+
+- **Auth**:
+  - `emailOrPhone`: trimmed non-empty string (3–120 chars).
+  - `password`: string (min 4 chars for seeded demo compatibility, min 8 recommended for new staff/passwords; max 128).
+- **Products**:
+  - `productCode`: trimmed non-empty string (1–40 chars), unique per `shopId` (case-insensitive).
+  - `barcode`: trimmed string (0–64 chars).
+  - `name`: trimmed non-empty string (1–160 chars).
+  - `categoryId`: valid category ID belonging to `shopId`.
+  - `unit`: trimmed non-empty string (1–32 chars).
+  - `sellingPrice`: finite number `>= 0`.
+  - `costPrice`: optional finite number `>= 0`.
+  - `taxSlab`: enum `0 | 5 | 12 | 18`.
+  - `stockQty`, `lowStockThreshold`: finite non-negative integer (`>= 0`).
+- **Categories**:
+  - `name`: trimmed non-empty string (1–80 chars), unique per `shopId` (case-insensitive).
+- **Billing (`POST /api/v1/invoices`)**:
+  - `idempotencyKey`: non-empty string (8–100 chars).
+  - `items`: non-empty array (1–200 lines) of `{ productId: string, qty: int >= 1 }`; duplicate `productId` lines merged or validated cleanly.
+  - `discountPercent`: finite number `0 <= x <= 100` (further capped by `roleDiscountLimits[role]`).
+  - `paymentMethod`: `'cash' | 'upi' | 'card' | 'credit' | 'partial'`.
+  - `cashOrDigitalPaidAmount`: finite number `>= 0` (for `'partial'`, strictly `> 0 && < grandTotal`).
+  - `customerId`: optional string (required when `creditAmount > 0`, or when `!allowGuestCashSales`).
+- **Invoice Void**:
+  - `reason`: trimmed non-empty string (3–300 chars).
+- **Customers & Repayment**:
+  - `name`: trimmed non-empty string (1–120 chars).
+  - `phone`: normalized digits, 10–15 digits (`>= 10`).
+  - `creditLimit`: finite number `>= 0`.
+  - `repayment.amount`: finite number `> 0`.
+  - `repayment.method`: `'cash' | 'upi' | 'card'`.
+- **Inventory Adjust**:
+  - `newQty`: integer `>= 0`, must differ from current `stockQty`.
+  - `reason`: trimmed non-empty string (3–300 chars).
+- **Suppliers & Purchases**:
+  - Supplier `name`, `contactName`, `phone` required.
+  - Purchase `lines`: non-empty, `orderedQty` integer `>= 1`, `unitCost >= 0`.
+  - Receive purchase: `receivedQty` integer `>= 0` for each line.
+- **Staff & Settings**:
+  - Invitation: `name`, valid `email`, optional `phone`, `role` in `['owner','manager','cashier','inventory']`.
+  - Settings: `invoicePrefix` 2–12 chars, `taxMode` in `['inclusive','exclusive']`, `printFormat` in `['a4','thermal80']`, `roleDiscountLimits` values `0..100`.

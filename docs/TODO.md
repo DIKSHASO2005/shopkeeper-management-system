@@ -1,0 +1,23 @@
+# Backend Implementation TODO
+
+- [x] Inspect PRD, Architecture PDF, and AI Studio frontend
+- [x] Create `/docs` AI Context System
+- [x] Backend project scaffold (`package.json`, `tsconfig.json`, `env`, `database`, `logger`, `app`, `server`, `errorHandler`)
+- [x] Constants & RBAC permission matrix
+- [x] Mongoose Models & compound tenant indexes
+- [x] Base Tenant-Scoped Repository & Seed script
+- [x] Auth, Sessions, Tenant Resolver, RBAC & Validation Middlewares
+- [x] Shop Settings, Subscription & Backup module
+- [x] Staff Invitations, Roles & Audit module
+- [x] Categories & Products module
+- [x] Inventory & Stock Movements module
+- [x] Suppliers & Purchases module
+- [x] Customers & Udhaar Credit Ledger module
+- [x] Billing, Idempotent Atomic Checkout, Void & PDF module
+- [x] Dashboard & Reports (+ CSV export) module
+- [x] Outbox Worker (`InvoiceCompleted`, `StockThresholdReached`, `PurchaseReceived`)
+- [x] Comprehensive Automated Test Suite (Auth, Isolation, RBAC, Billing, Udhaar, Stock, PDF)
+- [x] Update `backend/README.md` and `/docs` status
+- [x] Configure Vite `/api` dev proxy (`vite.config.ts`)
+- [x] Verify live `dist/server.js` boot and HTTP endpoints against MongoDB replica set
+- [ ] Optional next step: Wire `src/context/StoreContext.tsx` frontend calls to `/api/v1/*`
