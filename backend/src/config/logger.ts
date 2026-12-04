@@ -1,5 +1,3 @@
-import { getEnv } from './env.js';
-
 type LogLevel = 'debug' | 'info' | 'warn' | 'error';
 
 const LEVEL_RANK: Record<LogLevel, number> = {
@@ -8,6 +6,14 @@ const LEVEL_RANK: Record<LogLevel, number> = {
   warn: 30,
   error: 40,
 };
+
+function getConfiguredLogLevel(): LogLevel {
+  const raw = process.env.LOG_LEVEL;
+  if (raw === 'debug' || raw === 'info' || raw === 'warn' || raw === 'error') {
+    return raw;
+  }
+  return 'info';
+}
 
 const REDACTED_KEYS = new Set([
   'password',
@@ -40,7 +46,7 @@ function redact(value: unknown): unknown {
 }
 
 function writeLog(level: LogLevel, message: string, meta?: Record<string, unknown>): void {
-  const configuredLevel = getEnv().LOG_LEVEL;
+  const configuredLevel = getConfiguredLogLevel();
   if (LEVEL_RANK[level] < LEVEL_RANK[configuredLevel]) {
     return;
   }

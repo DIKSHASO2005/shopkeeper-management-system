@@ -25,5 +25,17 @@ See `backend/.env.example` for all keys:
 - Build: `npm run build` (`tsc`)
 - Start: `npm start` (`node dist/server.js`)
 - Health checks:
-  - `GET /healthz` (liveness)
+  - `GET /` and `GET /healthz` (liveness)
   - `GET /readyz` (readiness: verifies MongoDB connection + replica set ping)
+
+## Render Deployment Settings
+- **Root Directory**: `backend`
+- **Build Command**: `npm install && npm run build`
+- **Start Command**: `npm start` (do **not** use `npm run dev` in production)
+- **Health Check Path**: `/healthz`
+- **Required Environment Variables**:
+  - `NODE_ENV=production`
+  - `MONGODB_URI` (MongoDB Atlas replica-set URI, e.g. `mongodb+srv://...`)
+  - `JWT_ACCESS_SECRET` (random secret >= 32 characters; required in production)
+  - `CORS_ORIGIN` (frontend origin URL, e.g. `https://your-app.onrender.com`)
+  - `ENABLE_DEMO_AUTH=false`

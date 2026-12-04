@@ -37,6 +37,10 @@ export function createApp() {
   app.use(sanitizeInputMiddleware);
 
   // Health & readiness probes
+  app.get('/', (_req, res) => {
+    res.status(200).json({ status: 'ok', service: 'shopkeeper-management-system-api' });
+  });
+
   app.get('/healthz', (_req, res) => {
     res.status(200).json({ status: 'ok', service: 'shopkeeper-management-system-api' });
   });
